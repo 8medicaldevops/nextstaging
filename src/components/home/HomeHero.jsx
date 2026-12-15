@@ -4,18 +4,18 @@
 // centred over the siren backdrop.
 export default function HomeHero({ onEmergency, onBookService }) {
   return (
-    <section className="flex flex-col items-center justify-center gap-6 bg-[#30056B] bg-[url(/assets/Siren.gif)] bg-cover bg-center bg-no-repeat px-4 py-20 bg-blend-soft-light lg:h-[85vh]">
-      <h1 className="w-[794px] text-center font-brbold text-[56px] leading-snug text-white max-lg:w-[396px] max-lg:text-5xl max-sm:w-full">
+    <section className="flex w-full flex-col items-center justify-center gap-5 overflow-hidden bg-[#30056B] bg-[url(/assets/Siren.gif)] bg-cover bg-center bg-no-repeat px-5 py-14 bg-blend-soft-light sm:gap-6 sm:px-6 sm:py-20 lg:h-[85vh]">
+      <h1 className="w-full max-w-[794px] text-balance text-center font-brbold text-4xl leading-tight text-white sm:text-5xl sm:leading-snug lg:text-[56px]">
         Get urgent ambulance and medical care services
       </h1>
-      <p className="w-[694px] text-center font-brreg text-2xl text-white max-lg:w-[396px] max-lg:text-lg max-sm:w-full">
+      <p className="w-full max-w-[694px] text-pretty text-center font-brreg text-base text-white sm:text-lg lg:text-2xl">
         We offer responsive and dependable ambulance and medical care services according to your needs.
       </p>
-      <div className="flex items-center gap-4 max-lg:w-[396px] max-lg:flex-col max-sm:w-full max-sm:px-1">
+      <div className="flex w-full max-w-[396px] flex-col items-stretch gap-3 pt-1 sm:gap-4 lg:w-auto lg:max-w-none lg:flex-row lg:items-center">
         <button
           type="button"
           onClick={onEmergency}
-          className="flex cursor-pointer items-center gap-1 rounded-mm bg-[#F9091D] px-5 py-3 font-brsemi text-xl text-white max-lg:w-full max-lg:justify-center max-sm:px-4"
+          className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-mm bg-[#F9091D] px-5 py-3 font-brsemi text-base text-white sm:text-lg lg:w-auto lg:text-xl"
         >
           Report an Emergency
           <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -38,7 +38,7 @@ export default function HomeHero({ onEmergency, onBookService }) {
         <button
           type="button"
           onClick={onBookService}
-          className="flex cursor-pointer items-center gap-1 rounded-mm bg-ev-700 px-5 py-3 font-brsemi text-xl text-white max-lg:w-full max-lg:justify-center"
+          className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-mm bg-ev-700 px-5 py-3 font-brsemi text-base text-white sm:text-lg lg:w-auto lg:text-xl"
         >
           Book a Service
           <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
