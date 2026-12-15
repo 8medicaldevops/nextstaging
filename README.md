@@ -32,6 +32,10 @@ The code references `process.env.VITE_*`. `next.config.js` inlines every `VITE_`
 
 Note: these variables are baked in at **build time** (same as Vite) — rebuild after changing them.
 
+### Ambulance Standby hand-off
+
+The standby booking flow lives in the separate `8medical-web` app. Set `VITE_STANDBY_APP_URL` (for example `https://standby.8medical.co`, no trailing slash) and every standby **Book Now** (home hero, `/ServiceAmb`, order-history empty state, "Change Location" links) opens `<VITE_STANDBY_APP_URL>/book/location` with a full page load. The legacy entry URLs `/StandBy`, `/StandBy/Nigeria` and `/StandBy/Others` are redirected there too, and `/StandBy` leaves the sitemap. Deeper legacy funnel pages stay in place for the order-history re-order flow. Leave the variable unset and the in-site `/StandBy` funnel (gated by `VITE_READY_TO_LAUNCH=Ready`) keeps working as before. See `src/lib/standby-app.js`.
+
 ## SEO
 
 - Per-route `metadata` (title, description, canonical, Open Graph, Twitter), `metadataBase` from the site URL.

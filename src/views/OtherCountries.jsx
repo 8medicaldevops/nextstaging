@@ -3,6 +3,7 @@
 
 import NavBar from "../components/NavBar";
 import { Link } from "@/lib/router-compat";
+import { standbyAppUrl } from "@/lib/standby-app";
 import ReactGA from "react-ga4";
 import { useEffect } from "react";
 
@@ -82,9 +83,9 @@ export default function OtherCountries() {
                         <Link to="/" >
                             <button className="bg-ev-700 w-full font-brsemi text-lg rounded-mm py-3 text-white flex justify-center gap-1 items-center">Go Home</button>
                         </Link>
-                        <Link to="/StandBy">
+                        <a href={standbyAppUrl()}>
                             <button className="bg-white w-full font-brsemi text-lg rounded-mm py-3 text-[#181719] flex justify-center gap-1 items-center">Change Location</button>
-                        </Link>
+                        </a>
                     </div>
                 </div>
             </div>

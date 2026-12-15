@@ -7,6 +7,7 @@ import Cta from "@/components/site/Cta";
 import Reveal from "@/components/site/Reveal";
 import { cn } from "@/lib/utils";
 import { services } from "./home-data";
+import { goToStandbyBooking, isStandbyBookingOpen } from "@/lib/standby-app";
 import { serviceIcons } from "./service-icons";
 import {
   Select,
@@ -20,11 +21,13 @@ export default function ServiceExplorer({ onOpenBookingModal }) {
   const [activeKey, setActiveKey] = useState("standby");
   const navigate = useNavigate();
   const active = services.find((s) => s.key === activeKey);
-  const readyToLaunch = process.env.VITE_READY_TO_LAUNCH === "Ready";
-
   const handleAction = (service) => {
     if (service.action.type === "modal") return onOpenBookingModal();
-    if (service.key === "standby" && !readyToLaunch) return onOpenBookingModal();
+    if (service.action.type === "standby") {
+      // The standby booking flow lives in the separate standby app (see src/lib/standby-app.js).
+      if (!isStandbyBookingOpen()) return onOpenBookingModal();
+      return goToStandbyBooking(navigate);
+    }
     navigate(service.action.to);
   };
 

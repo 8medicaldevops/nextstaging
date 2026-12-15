@@ -10,6 +10,8 @@ import Cta from "@/components/site/Cta";
 import Reveal from "@/components/site/Reveal";
 import { cn } from "@/lib/utils";
 import { SERVICES, SERVICE_CARDS, BOOKING_POLICIES } from "./service-data";
+import { goToStandbyBooking, isStandbyBookingOpen } from "@/lib/standby-app";
+import StepsInfographic from "./StepsInfographic";
 
 /* --------------------------------- pieces -------------------------------- */
 
@@ -48,6 +50,7 @@ function ServiceHero({ service, onAction }) {
 }
 
 function StepsSection({ steps }) {
+  if (steps.variant === "infographic") return <StepsInfographic steps={steps} />;
   return (
     <Section tone="mist">
       <Reveal className="flex flex-wrap items-baseline justify-center gap-x-2 text-center font-brsemi text-3xl tracking-tight sm:text-4xl">
@@ -251,7 +254,6 @@ export default function ServicePage({ serviceKey }) {
   const service = SERVICES[serviceKey];
   const [bookingModal, setBookingModal] = useState(false);
   const navigate = useNavigate();
-  const readyToLaunch = process.env.VITE_READY_TO_LAUNCH === "Ready";
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -261,7 +263,10 @@ export default function ServicePage({ serviceKey }) {
   const handleAction = (action) => {
     if (action.type === "modal") return setBookingModal(true);
     if (action.type === "navigate") return navigate(action.to);
-    if (action.type === "navigate-env") return navigate(readyToLaunch ? "/StandBy" : "/OtherBookings");
+    if (action.type === "navigate-env") {
+      // Standby booking is handled by the separate standby app; before launch, fall back to other bookings.
+      return isStandbyBookingOpen() ? goToStandbyBooking(navigate) : navigate("/OtherBookings");
+    }
   };
 
   return (

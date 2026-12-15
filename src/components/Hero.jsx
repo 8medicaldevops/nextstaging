@@ -1,5 +1,6 @@
 "use client";
 import { Link, useNavigate } from "@/lib/router-compat";
+import { goToStandbyBooking, isStandbyBookingOpen } from "@/lib/standby-app";
 import { useState, useEffect, useRef } from "react";
 import { Skeleton } from "@/components/ui/skeleton"
 import EmblaCarousel from '../components/EmblaCarousel'
@@ -186,8 +187,8 @@ export default function Hero() {
 
                     </div>
 
-                    {process.env.VITE_READY_TO_LAUNCH === 'Ready' &&
-                        <button onClick={() => navigate('/Standby')} className="bg-ev-700 mt-4 font-brbold text-lg text-white rounded py-3 px-5 w-36">Book Now</button>
+                    {isStandbyBookingOpen() &&
+                        <button onClick={() => goToStandbyBooking(navigate)} className="bg-ev-700 mt-4 font-brbold text-lg text-white rounded py-3 px-5 w-36">Book Now</button>
 
                     }
                     {process.env.VITE_READY_TO_LAUNCH === 'notReady' &&

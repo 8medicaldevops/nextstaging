@@ -122,6 +122,7 @@ module.exports = {
         // "Why choose us" illustrations: continuous, transform/opacity only
         sweep: { from: { transform: 'rotate(0deg)' }, to: { transform: 'rotate(360deg)' } },
         ecg: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+        'track-flow': { from: { backgroundPosition: '-40% 0' }, to: { backgroundPosition: '140% 0' } },
         pill: {
           '0%, 38%': { transform: 'translateX(0)' },
           '50%, 88%': { transform: 'translateX(100%)' },
@@ -152,6 +153,7 @@ module.exports = {
         radiate: 'radiate 3s infinite',
         sweep: 'sweep 14s linear infinite',
         ecg: 'ecg 3.2s linear infinite',
+        'track-flow': 'track-flow 4s ease-in-out infinite',
         pill: 'pill 6s cubic-bezier(0.77, 0, 0.175, 1) infinite',
         'pill-a': 'pill-a 6s ease infinite',
         'pill-b': 'pill-b 6s ease infinite',
