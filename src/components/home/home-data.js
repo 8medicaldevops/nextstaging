@@ -24,7 +24,7 @@ export const services = [
     headline: "Book an ambulance to standby at your event",
     body: "Be it sporting events, film shoots, conferences or weddings, let's provide round the clock medical support.",
     learnMore: { label: "Learn more about Ambulance Standby", to: "/ServiceAmb" },
-    action: { label: "Book Now", type: "navigate", to: "/StandBy" },
+    action: { label: "Book Now", type: "standby" },
     image: "../ServiceImage.webp",
   },
   {

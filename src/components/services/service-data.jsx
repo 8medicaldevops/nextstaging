@@ -1,5 +1,6 @@
 // Content registry for the five service pages. Copy preserved from the previous build.
 import { AmbulanceIcon, StandbyIcon, StethoscopeIcon, AfterlifeIcon } from "@/components/home/service-icons";
+import { MapPin, CalendarClock, Ambulance, CreditCard, Tent } from "lucide-react";
 
 import players__asset from "../../assets/images/playersemergency.png";
 import ambulance__asset from "../../assets/images/ambulancetransport.png";
@@ -77,14 +78,17 @@ export const SERVICES = {
     image: ambulance,
     imageAlt: "An 8medical ambulance on standby",
     steps: {
+      // Rendered by StepsInfographic (process flow with icons) instead of the default cards.
+      variant: "infographic",
       prefix: "How to Book an",
       highlight: "Ambulance Standby",
+      lede: "Five quick steps from your event details to a confirmed ambulance on site.",
       items: [
-        { title: "State Standby Location", body: "Input the event venue and address for the standby." },
-        { title: "Schedule Standby Date and Time Duration", body: "Enter the date and the time duration of your event for the standby." },
-        { title: "Specify Number of Ambulance and Medical Personnel", body: "Enter the number of medics and ambulances you want at your event location." },
-        { title: "Confirm Your Details and Make Payments", body: "Review the information you provided to ensure accuracy before proceeding to payment." },
-        { title: "Prepare for our Arrival", body: "Reserve a space for providing care at your event." },
+        { icon: MapPin, tag: "Venue & address", title: "State Standby Location", body: "Input the event venue and address for the standby." },
+        { icon: CalendarClock, tag: "Date & duration", title: "Schedule Standby Date and Time Duration", body: "Enter the date and the time duration of your event for the standby." },
+        { icon: Ambulance, tag: "Ambulances & medics", title: "Specify Number of Ambulance and Medical Personnel", body: "Enter the number of medics and ambulances you want at your event location." },
+        { icon: CreditCard, tag: "Review & pay", title: "Confirm Your Details and Make Payments", body: "Review the information you provided to ensure accuracy before proceeding to payment." },
+        { icon: Tent, tag: "On the day", title: "Prepare for our Arrival", body: "Reserve a space for providing care at your event." },
       ],
     },
     band: {

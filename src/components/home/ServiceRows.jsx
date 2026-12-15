@@ -6,6 +6,7 @@ import Cta from "@/components/site/Cta";
 import Reveal from "@/components/site/Reveal";
 import { cn } from "@/lib/utils";
 import { services } from "./home-data";
+import { goToStandbyBooking, isStandbyBookingOpen } from "@/lib/standby-app";
 
 /**
  * Typographic service index: each service is a full-width display-type row.
@@ -14,11 +15,13 @@ import { services } from "./home-data";
 export default function ServiceRows({ onOpenBookingModal }) {
   const [openKey, setOpenKey] = useState(services[0].key);
   const navigate = useNavigate();
-  const readyToLaunch = process.env.VITE_READY_TO_LAUNCH === "Ready";
-
   const handleAction = (service) => {
     if (service.action.type === "modal") return onOpenBookingModal();
-    if (service.key === "standby" && !readyToLaunch) return onOpenBookingModal();
+    if (service.action.type === "standby") {
+      // The standby booking flow lives in the separate standby app (see src/lib/standby-app.js).
+      if (!isStandbyBookingOpen()) return onOpenBookingModal();
+      return goToStandbyBooking(navigate);
+    }
     navigate(service.action.to);
   };
 

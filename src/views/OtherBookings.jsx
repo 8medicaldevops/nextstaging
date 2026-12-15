@@ -9,6 +9,7 @@ import SectionHeading from "@/components/site/SectionHeading";
 import Cta from "@/components/site/Cta";
 import Reveal from "@/components/site/Reveal";
 import { CONTACT } from "@/lib/site";
+import { standbyAppUrl } from "@/lib/standby-app";
 import teamImg__asset from "../assets/images/teamtwo.png";
 
 const teamImg = teamImg__asset.src ?? teamImg__asset;
@@ -221,7 +222,7 @@ export default function OtherBookings() {
                             <p className="font-brmedium text-mute">Pick your location again or head back to the start.</p>
                         </div>
                         <div className="flex flex-wrap items-center gap-3">
-                            <Cta to="/StandBy" variant="primary">Change Location</Cta>
+                            <Cta to={standbyAppUrl()} variant="primary">Change Location</Cta>
                             <Cta to="/" variant="quiet">Go Home</Cta>
                         </div>
                     </Reveal>
