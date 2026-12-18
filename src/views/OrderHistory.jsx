@@ -42,7 +42,6 @@ export default function OrderHistory () {
     const iaFlag = decodedToken?.userType ;
     const totalOrders = pendingPagination.totalDocs + upcomingPagination.totalDocs + completedPagination.totalDocs;
     const navigate = useNavigate();
-    //console.log(totalPendingOrdersAdmin)
 
     const handleCategoryClick = (category) => {
       setActiveCategory(category);

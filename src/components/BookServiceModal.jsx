@@ -17,7 +17,6 @@ const customerCare = customerCare__asset.src ?? customerCare__asset;
     const [emailCopied, setEmailCopied] = useState(false);
     const [phoneCopied, setPhoneCopied] = useState(false);
     const onClick = useCallback(({target: {innerText}}) => {
-     // console.log(`Clicked on "${innerText}"!`);
       
     }, [])
     const onEmailCopy = useCallback(() => {

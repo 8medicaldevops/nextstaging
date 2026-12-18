@@ -193,12 +193,6 @@ const stripAmPmSuffix = (time) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     localStorage.setItem('ambulanceData', JSON.stringify(ambulanceData));
-    //   console.log({
-    //     smallAmbulanceCount,
-    //     largeAmbulanceCount,
-    //     medicsCount,
-    //     estimatedFee
-    //   });
     navigate("/StandBy/Nigeria/Event/Schedule/ambulance-size/confirm-order")
   };
   // Increment and decrement functions for small ambulance

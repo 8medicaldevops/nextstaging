@@ -37,7 +37,6 @@ export default function Schedule() {
         setSelectedDate(format(new Date(storedFormData.startDate), 'yyyy-MM-dd'));
       }
     }
-    //console.log(storedFormData);
   }, []);
 
  
@@ -77,7 +76,6 @@ export default function Schedule() {
    // Check if the date is a valid Date object
    if (!(date instanceof Date) || isNaN(date)) {
     alert("Invalid date selected");
-    console.log("Received date:", date); // For debugging
     return;
   }
 
@@ -386,7 +384,6 @@ const getNumberOfDays = () => {
 
 const daysDiff = getNumberOfDays();
 
-  //console.log(daysDiff)
 
   const navigate = useNavigate();
   const handleSubmit = (e) => {

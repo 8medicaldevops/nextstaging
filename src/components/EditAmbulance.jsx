@@ -71,7 +71,6 @@ export default function EditAmbulance(props) {
     const formattedFee = new Intl.NumberFormat().format(estimatedFee);
     
 
-//  console.log(props.bookingData)
 
     const [ambulanceData, setAmbulanceData ] = useState({
         smallAmbulanceCount,
@@ -80,7 +79,6 @@ export default function EditAmbulance(props) {
         estimatedFee
     }) 
 
-    // console.log(ambulanceData)
 
     const storedScheduleData = {
         startDate: props.bookingData?.ambulances?.startDate || '',

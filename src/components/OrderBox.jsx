@@ -40,7 +40,6 @@ export default function OrderBox({
     };
 
     const [orderData, setOrderData] = useState({});
-    //console.log(orderData)
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
     const [checkoutLink, setCheckoutLink] = useState('');
@@ -234,9 +233,6 @@ export default function OrderBox({
             localStorage.setItem("bookingid", JSON.stringify(id));
         }
 
-        if (!pendingOrder) {
-            console.log('not a pendning order')
-        }
     
         } catch (error) {
             console.error('Error fetching data:', error);

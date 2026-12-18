@@ -78,7 +78,6 @@ export default function AboutEvent() {
     const handleSubmit = (e) => {
         e.preventDefault();
         localStorage.setItem('eventData', JSON.stringify(eventData));
-        //console.log(eventData);
         navigate("/StandBy/Nigeria/Event/Schedule")
 
 

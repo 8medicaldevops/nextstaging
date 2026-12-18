@@ -48,13 +48,13 @@ export default function CreateAccount() {
             })
             // eslint-disable-next-line no-unused-vars
             .catch((err) => {
-                console.log(err);
+                console.error(err);
             });
     }
 
     // eslint-disable-next-line no-unused-vars
     const errorMessage = (error) => {
-        console.log(error);
+        console.error(error);
     };
 
     useEffect(() => {

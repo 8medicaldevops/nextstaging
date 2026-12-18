@@ -37,7 +37,6 @@ export default function (props) {
       
       const [selectedDate, setSelectedDate] = useState('');
       //const selectedDate = format(new Date(), 'yyyy-MM-dd')
-      //console.log(selectedDate)
     
           useEffect(() => {
             const storedFormData = {
@@ -53,7 +52,6 @@ export default function (props) {
                         setSelectedDate(format(new Date(storedFormData.startDate), 'yyyy-MM-dd'));
                     }
                 }
-                //console.log(storedFormData);
         }, [props.bookingData]);
     
         useEffect(() => {
@@ -216,7 +214,6 @@ export default function (props) {
       };
     
       const daysDiff = getNumberOfDays()
-      //console.log(daysDiff)
       const accessToken = JSON.parse(localStorage.getItem('token')).accessToken;
     const { response, setResponse, error, loading, patchData } = usePatchData(process.env.VITE_ORDER_API, accessToken);
       

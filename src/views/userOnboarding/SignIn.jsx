@@ -58,13 +58,11 @@ export default function SignIn() {
             })
             // eslint-disable-next-line no-unused-vars
             .catch((err) => {
-                //console.log(err)
             });
     }
 
     // eslint-disable-next-line no-unused-vars
     const errorMessage = (error) => {
-        //console.log(error);
     };
 
     function signUserIn() {

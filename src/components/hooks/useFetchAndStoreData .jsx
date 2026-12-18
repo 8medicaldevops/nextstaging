@@ -21,7 +21,6 @@ const useFetchAndStoreData = (url, storageKey, accessToken, interval = 60000) =>
     from:"",
     to:""
   });
-  console.log(filteredDate.from)
   const [filteredStatus, setFilteredStatus] = useState("");
   const getStoredToken = () => {
     const storedTokenData = localStorage.getItem('token');

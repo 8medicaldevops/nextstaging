@@ -57,13 +57,11 @@ export default function NewsLetter() {
         axios.post(process.env.VITE_NEWSLETTER_API, {
             email: emailAddress,
         })
-            .then(function (response) {
-                console.log(response);
+            .then(function () {
                 setIsModalOpen(true);
                 setEmailAddress('');
             })
             .catch(function (error) {
-                // console.log(error)
                 
                 // Notify user if email has already been used
                 let statusCode = error.response.data.statusCode;

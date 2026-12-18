@@ -15,7 +15,6 @@ export default function AuthDisp() {
       });
 
       // Handle the response, e.g., save the token, redirect, etc.
-      //console.log('Login successful:', response.data);
       navigate("/Admin")
       localStorage.setItem('admindata', JSON.stringify(response.data.data));
       localStorage.setItem('token', JSON.stringify(response.data.data.tokens));

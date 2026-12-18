@@ -142,7 +142,6 @@ function ConfirmOrderInner() {
         };
     });
 
-    // console.log(formattedScheduleData);
 
 
 
@@ -244,7 +243,6 @@ function ConfirmOrderInner() {
         try {
             // eslint-disable-next-line no-unused-vars
             const response = await axios.post(process.env.VITE_BOOKING_API, data);
-            //console.log("Response:", response.data);
             navigate("/StandBy/Nigeria/Event/Schedule/ambulance-size/confirm-order/booking-successful");
         } catch (error) {
             //console.error("Error:", error);
@@ -257,7 +255,6 @@ function ConfirmOrderInner() {
     // you can call this function anything 
     const handlePaystackCloseAction = () => {
         // implementation for  whatever you want to do when the Paystack dialog closed.
-        console.log('closed')
     }
     // Paystack paynow button 
     const componentProps = {
@@ -373,7 +370,6 @@ function ConfirmOrderInner() {
                 }
             );
 
-            console.log("Response:", response.data.data.id);
             localStorage.setItem('bookingid', JSON.stringify(response.data.data.id));
             setIsOpen(true);
 
@@ -406,7 +402,6 @@ function ConfirmOrderInner() {
                 Authorization: `Bearer ${token}`,
             },
         }).then((response) => {
-            console.log(response.data);
             addToast(response?.data.message, {
                 appearance: 'success',
             });
@@ -491,7 +486,6 @@ function ConfirmOrderInner() {
                 }
 
             );
-            console.log("Response:", response.data);
             setCheckoutLink(response.data.data.paymentLink);
             setModalOpen(true);
             //navigate("/StandBy/Nigeria/Event/Schedule/ambulance-size/confirm-order/booking-successful");
