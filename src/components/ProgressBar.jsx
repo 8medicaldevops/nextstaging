@@ -40,7 +40,6 @@ export default function ProgressBar({ currentStep, steps = [] }) {
                         const isActive = stepNumber === currentStep;
                         const isInactive = stepNumber > currentStep;
                         const isLastStep = stepNumber  === steps.length;
-                       // console.log(isLastStep)
 
                         return (
                             <div key={`circle-${index}`} className="relative z-50 flex flex-col items-center ">

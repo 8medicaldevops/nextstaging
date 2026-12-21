@@ -272,7 +272,6 @@ export function DataTableDemo({data,
     },
   });
   const pageButtons = [];
-  console.log(data)
 
   for (let i = 1; i <= totalPages; i++) {
     pageButtons.push(

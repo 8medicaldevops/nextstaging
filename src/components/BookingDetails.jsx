@@ -29,7 +29,6 @@ export default function BookingDetails (props) {
     const [editAmbulanceDetails, setEditAmbulanceDetails] = useState(false);
     const [ambulance, setAmbulance] = useState(null);
 
-     console.log(bookingData)
       
    
 
@@ -53,7 +52,6 @@ export default function BookingDetails (props) {
     
           // Handle the response
           setBookingData(response.data.data);
-         // console.log(response.data);
         } catch (error) {
           // Handle the error
           console.error('Error fetching data:', error);
@@ -65,7 +63,6 @@ export default function BookingDetails (props) {
       if (props.id) {
         fetchData();
       } else {
-       // console.log('props.id is not available yet.');
       }
     }, [props.id,editContactDetails,editAmbulanceDetails,editEventDetails,editScheduleDetails]);
     
@@ -140,11 +137,8 @@ export default function BookingDetails (props) {
     
   
   const storedCallerData = callerData;
-  //console.log(storedCallerData);
   const storedEventData = eventData;
-  //console.log(storedEventData);
   const storedScheduleData = schedule;
-  //console.log(storedScheduleData);
   const storedAmbulanceData = ambulanceData;
   //format fee
   const formattedFee = new Intl.NumberFormat().format(storedAmbulanceData.estimatedFee);

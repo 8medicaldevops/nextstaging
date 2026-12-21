@@ -5,6 +5,8 @@ import logo__asset from '../assets/images/logo.png';
 const logo = logo__asset.src ?? logo__asset;
 import { Link } from "@/lib/router-compat";
 import { cn } from "@/lib/utils";
+import { useFestive } from "@/lib/festive";
+import SantaHat from "@/components/festive/SantaHat";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -18,6 +20,10 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+
+// width / height of the two logo files, used to place the Christmas cap
+const LOGO_ASPECT = 186 / 40;
+const WHITE_LOGO_ASPECT = 29 / 40;
 
 const NAV_LINKS = [
   { label: "Home", to: "/" },
@@ -92,6 +98,7 @@ function NavLink({ to, label, active, dark, className, onClick }) {
 export default function NavBar({ dark = false }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
+  const festive = useFestive();
   const isActive = (path) => pathname === path;
   const [signInData, setSignInData] = useState(null);
 
@@ -123,12 +130,13 @@ export default function NavBar({ dark = false }) {
       )}
     >
       <div className="mx-auto grid h-16 w-full max-w-[1200px] grid-cols-[auto_1fr_auto] items-center gap-6 px-4 sm:px-6 lg:px-8">
-        <Link to="/" aria-label="8medical home" className="shrink-0">
+        <Link to="/" aria-label="8medical home" className="relative shrink-0">
           <img
             src={dark ? "/8-medical-logo-white%201.svg" : logo}
             alt="8medical"
             className={dark ? "h-8 w-auto" : "h-7 w-auto"}
           />
+          {festive && <SantaHat aspect={dark ? WHITE_LOGO_ASPECT : LOGO_ASPECT} />}
         </Link>
 
         {/* centered desktop nav */}
@@ -220,7 +228,7 @@ export default function NavBar({ dark = false }) {
           </svg>
         </button>
       </div>
-
+      {festive && <div className="festive-lights" aria-hidden="true" data-testid="festive-lights" />}
     </header>
 
       {/* mobile drawer: rendered as a sibling of the header, not inside it. The header's
@@ -236,7 +244,10 @@ export default function NavBar({ dark = false }) {
           />
           <div className="fixed right-0 top-0 z-50 flex h-full w-[78%] max-w-[340px] flex-col border-l border-line bg-white p-7 animate-in slide-in-from-right duration-300 ease-out-strong">
             <div className="flex items-center justify-between">
-              <img src={logo} alt="8medical" className="h-6 w-auto" />
+              <span className="relative">
+                <img src={logo} alt="8medical" className="h-6 w-auto" />
+                {festive && <SantaHat aspect={LOGO_ASPECT} />}
+              </span>
               <button className="p-2 text-ink" onClick={() => setIsMenuOpen(false)} aria-label="Close menu">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />

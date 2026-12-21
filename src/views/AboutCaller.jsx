@@ -81,7 +81,6 @@ export default function AboutCaller() {
         if (!phoneNumber.startsWith('+234')) {
             phoneNumber = '+234' + phoneNumber;
         }
-        // console.log(phoneNumber)
 
         // Validate phone number (simple validation for length)
         const isValid = phoneNumber.length === 14; // +234 followed by 10 digits
@@ -91,11 +90,8 @@ export default function AboutCaller() {
         if (isValid) {
             const updatedCallerData = { ...callerData, phoneNumber };
             localStorage.setItem('callerData', JSON.stringify(updatedCallerData));
-            //console.log(updatedCallerData);
             // navigate("/StandBy/Nigeria/Event");
             setIsDialogOpen(true)
-        } else {
-            console.log("Invalid phone number. It should be 10 digits long.");
         }
     };
 

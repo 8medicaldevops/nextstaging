@@ -80,7 +80,6 @@ export default function LinkPopup(props) {
   //     });
 
   //     setFormattedSchedules(formattedData); // Store all formatted schedules
-  //     console.log(formattedData)
   //   }
   // }, [scheduleData]);
  
@@ -96,7 +95,6 @@ export default function LinkPopup(props) {
   //   medicsTotal: medicsTotal,
   // };
 
-  // console.log(scheduleData)
 
   return (
     <Dialog open={props.open}>

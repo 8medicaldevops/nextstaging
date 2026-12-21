@@ -67,3 +67,32 @@
         }
     }
 }
+
+/* Christmas string lights hanging from the nav bar (rendered in season only, see lib/festive.js).
+   Two bulb layers alternate; under prefers-reduced-motion the rule above holds them steady. */
+.festive-lights {
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 20px;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='20'%3E%3Cpath d='M0 1Q48 14 96 1' fill='none' stroke='%236b6880' stroke-width='1'/%3E%3C/svg%3E") repeat-x;
+}
+
+.festive-lights::before,
+.festive-lights::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='20'%3E%3Crect x='10.8' y='3.3' width='2.4' height='2.5' fill='%236b6880'/%3E%3Cellipse cx='12' cy='8.8' rx='2.7' ry='3.8' fill='%23E0182D'/%3E%3Crect x='58.8' y='6.6' width='2.4' height='2.5' fill='%236b6880'/%3E%3Cellipse cx='60' cy='12.1' rx='2.7' ry='3.8' fill='%23F5B82E'/%3E%3C/svg%3E") repeat-x;
+    animation: festive-twinkle 1.8s ease-in-out infinite alternate;
+}
+
+.festive-lights::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='20'%3E%3Crect x='34.8' y='6.6' width='2.4' height='2.5' fill='%236b6880'/%3E%3Cellipse cx='36' cy='12.1' rx='2.7' ry='3.8' fill='%237C2CFA'/%3E%3Crect x='82.8' y='3.3' width='2.4' height='2.5' fill='%236b6880'/%3E%3Cellipse cx='84' cy='8.8' rx='2.7' ry='3.8' fill='%231FA45B'/%3E%3C/svg%3E");
+    animation-delay: -1.8s;
+}
+
+@keyframes festive-twinkle {
+    from { opacity: 1; }
+    to { opacity: 0.4; }
+}

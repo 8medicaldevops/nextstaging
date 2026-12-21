@@ -76,7 +76,6 @@ export default function EditContact (props) {
         if (!phoneNumber.startsWith('+234')) {
             phoneNumber = '+234' + phoneNumber;
         }
-       // console.log(phoneNumber)
         // Validate phone number (simple validation for length)
         const isValid = phoneNumber.length === 14; // +234 followed by 10 digits
         setIsValidPhoneNumber(isValid);
@@ -91,8 +90,6 @@ export default function EditContact (props) {
           },
       };
       patchData(id, patchObject);
-        } else {
-            console.log("Invalid phone number. It should be 10 digits long.");
         }
       
     };
