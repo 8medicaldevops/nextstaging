@@ -7,9 +7,13 @@ const viteEnv = Object.fromEntries(
   Object.entries(process.env).filter(([key]) => key.startsWith("VITE_"))
 );
 
+// `next dev` compiles modules with eval(), so without this no JavaScript runs on the local
+// server. Development only: production builds never get 'unsafe-eval'.
+const DEV_SCRIPT_SRC = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
+
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https:",
+  `script-src 'self' 'unsafe-inline' https:${DEV_SCRIPT_SRC}`,
   "style-src 'self' 'unsafe-inline' https:",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https:",

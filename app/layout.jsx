@@ -2,6 +2,7 @@ import "@/index.css";
 import localFont from "next/font/local";
 import Providers from "@/components/Providers";
 import CookieConsent from "@/components/CookieConsent";
+import Snowfall from "@/components/festive/Snowfall";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, CONTACT } from "@/lib/site";
 
 export const viewport = {
@@ -129,6 +130,7 @@ export default function RootLayout({ children }) {
         />
         <Providers>{children}</Providers>
         <CookieConsent />
+        <Snowfall />
       </body>
     </html>
   );
