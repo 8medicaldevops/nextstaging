@@ -1,4 +1,6 @@
 "use client";
+import { CONTACT } from "@/lib/site";
+import WhatsAppIcon from "@/components/site/WhatsAppIcon";
 import { Link } from "@/lib/router-compat";
 import ReactGA from "react-ga4";
 import { useEffect } from "react";
@@ -63,7 +65,7 @@ export default function BookingError() {
                 <path d="M30.7652 153.749C33.2266 153.749 35.2219 152.747 35.2219 151.512C35.2219 150.276 33.2266 149.275 30.7652 149.275C28.3039 149.275 26.3086 150.276 26.3086 151.512C26.3086 152.747 28.3039 153.749 30.7652 153.749Z" fill="white" />
             </svg>
             <p className="font-brbold text-center text-3xl">Oops, Something Went Wrong!</p>
-            <p className="text-lg text-[#48444F] font-brsemi text-center w-[560px] max-lg:w-[90%]">We are having issues validating your payment. Please contact us via <a className="text-ev-700" href="mailto:hello@8medical.co"> hello@8medical.co </a> or <a className="text-ev-700" href="tel:+2348098888763"> +2348098888763 </a> to confirm your payment.</p>
+            <p className="text-lg text-[#48444F] font-brsemi text-center w-[560px] max-lg:w-[90%]">We are having issues validating your payment. Please contact us via <a className="text-ev-700" href="mailto:hello@8medical.co"> hello@8medical.co </a> or WhatsApp <a className="inline-flex items-center gap-1 whitespace-nowrap text-ev-700" href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18} />+234 707 153 4107</a> to confirm your payment.</p>
             <Link to='/' >
                 <button className=" py-3 px-9 flex items-center gap-1 bg-[#6D09F9] rounded-mm font-brsemi text-white ">Return Home
                     <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">

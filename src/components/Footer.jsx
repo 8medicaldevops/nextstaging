@@ -1,5 +1,7 @@
 "use client";
 import { Link } from "@/lib/router-compat";
+import { CONTACT } from "@/lib/site";
+import WhatsAppIcon from "@/components/site/WhatsAppIcon";
 
 const SERVICE_LINKS = [
     { label: "Emergency Response", to: "/ServiceEr" },
@@ -116,7 +118,7 @@ export default function Footer() {
                         <ul className="flex flex-col gap-3 font-brreg text-sm text-[#B3B3C3] max-lg:items-center">
                             <li className="flex items-center gap-2"><PinIcon /><span>13 Odiyan Street, Ikate, Lagos, Nigeria</span></li>
                             <li className="flex items-center gap-2"><PhoneIcon /><a href="tel:+2347071534107" className="hover:text-white">+234 707 153 4107</a></li>
-                            <li className="flex items-center gap-2"><PhoneIcon /><a href="tel:+2348098888763" className="hover:text-white">+234 809 888 8763</a></li>
+                            <li className="flex items-center gap-2"><WhatsAppIcon size={21} /><a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +234 707 153 4107" className="hover:text-white">+234 707 153 4107</a></li>
                             <li className="flex items-center gap-2"><ClockIcon /><span>24 hours, every day</span></li>
                         </ul>
                     </div>

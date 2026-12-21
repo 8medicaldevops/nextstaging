@@ -9,16 +9,16 @@ import SectionHeading from "@/components/site/SectionHeading";
 import Cta from "@/components/site/Cta";
 import Reveal from "@/components/site/Reveal";
 import { CONTACT } from "@/lib/site";
+import WhatsAppIcon from "@/components/site/WhatsAppIcon";
 import { standbyAppUrl } from "@/lib/standby-app";
 import teamImg__asset from "../assets/images/teamtwo.png";
 
 const teamImg = teamImg__asset.src ?? teamImg__asset;
 
 const EMAIL = "hello@8medical.co";
-// Each number dials itself: the tel: link and the text shown always match.
 const PHONES = [
-    { label: "Main line", href: `tel:${CONTACT.phone}`, display: "+234 707 153 4107", raw: CONTACT.phone },
-    { label: "Alternate line", href: `tel:${CONTACT.altPhone}`, display: "+234 809 888 8763", raw: CONTACT.altPhone },
+    { label: "Main line", href: `tel:${CONTACT.phone}`, display: "+234 707 153 4107" },
+    { label: "WhatsApp", href: CONTACT.whatsappHref, display: "+234 707 153 4107", whatsapp: true },
 ];
 
 const SOCIAL_NAMES = {
@@ -95,7 +95,7 @@ export default function OtherBookings() {
                                 Reach out to us
                             </h1>
                             <p className="max-w-[44ch] font-brmedium text-lg text-white/75">
-                                To complete your request, contact us by phone or email. Our team is available 24/7.
+                                To complete your request, contact us by phone, WhatsApp or email. Our team is available 24/7.
                             </p>
                             <div className="flex flex-wrap items-center gap-4 pt-2">
                                 <a
@@ -141,16 +141,17 @@ export default function OtherBookings() {
                                 <Phone size={26} aria-hidden="true" />
                             </span>
                             <div className="flex flex-col gap-1">
-                                <h3 className="font-brsemi text-xl text-ink">Call us</h3>
+                                <h3 className="font-brsemi text-xl text-ink">Call or WhatsApp us</h3>
                                 <p className="font-brmedium text-mute">Fastest for anything urgent.</p>
                             </div>
                             <ul className="flex flex-col divide-y divide-line">
                                 {PHONES.map((p, i) => (
-                                    <li key={p.raw} className="flex flex-wrap items-center justify-between gap-4 py-5 first:pt-0 last:pb-0">
+                                    <li key={p.label} className="flex flex-wrap items-center justify-between gap-4 py-5 first:pt-0 last:pb-0">
                                         <div className="flex flex-col gap-1">
-                                            <span className="font-brmedium text-sm text-mute">{p.label}</span>
+                                            <span className="inline-flex items-center gap-1.5 font-brmedium text-sm text-mute">{p.whatsapp && <WhatsAppIcon size={18} />}{p.label}</span>
                                             <a
                                                 href={p.href}
+                                                {...(p.whatsapp && { target: "_blank", rel: "noopener noreferrer" })}
                                                 className={
                                                     "font-brbold tracking-tight tabular-nums text-ink transition-colors hover:text-ev-700 " +
                                                     (i === 0 ? "text-3xl sm:text-4xl" : "text-2xl")

@@ -8,7 +8,9 @@ export const SITE_DESCRIPTION =
 
 export const CONTACT = {
   phone: "+2347071534107",
-  altPhone: "+2348098888763",
+  // WhatsApp only: link to the chat, never with tel:
+  whatsapp: "+2347071534107",
+  whatsappHref: "https://wa.me/2347071534107",
   socials: [
     "https://www.facebook.com/8medical",
     "https://www.instagram.com/8medicalng",

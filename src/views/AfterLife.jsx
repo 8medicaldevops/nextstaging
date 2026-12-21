@@ -24,6 +24,7 @@ import success__asset from "@/assets/images/ground-success.png";
 const success = success__asset.src ?? success__asset;
 import location__asset from "@/assets/images/location.png";
 const location = location__asset.src ?? location__asset;
+import { CONTACT } from "@/lib/site";
 import whatsapp__asset from "@/assets/images/Whatsapp.png";
 const whatsapp = whatsapp__asset.src ?? whatsapp__asset;
 const phoneUtil = PhoneNumberUtil.getInstance();
@@ -600,11 +601,11 @@ export default function AfterLife() {
                         </li>
                         <li className="flex items-center gap-2">
                             <img src={call} alt="phone icon" className="size-[15px]" />
-                            <span>+2348098888763, +2347071534107</span>
+                            <span>+2347071534107</span>
                         </li>
                         <li className="flex items-center gap-2">
                             <img src={whatsapp} alt="whatsapp icon" className="size-[15px]" />
-                            <span>+2348098888763</span>
+                            <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:underline">+2347071534107</a>
                         </li>
                         <li className="flex items-center gap-2">
                             <img src={location} alt="phone icon" className="size-[15px]" />

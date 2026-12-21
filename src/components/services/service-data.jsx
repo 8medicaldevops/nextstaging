@@ -2,6 +2,7 @@
 import { AmbulanceIcon, StandbyIcon, StethoscopeIcon, AfterlifeIcon } from "@/components/home/service-icons";
 import { MapPin, CalendarClock, Ambulance, CreditCard, Tent } from "lucide-react";
 
+import { CONTACT } from "@/lib/site";
 import players__asset from "../../assets/images/playersemergency.png";
 import ambulance__asset from "../../assets/images/ambulancetransport.png";
 import air__asset from "../../assets/images/airtransport.png";
@@ -53,15 +54,15 @@ export const SERVICES = {
       prefix: "How to Report an",
       highlight: "Emergency",
       items: [
-        { title: "Contact Us", body: "Contact us directly via call at", contact: ["+2348098888763"] },
+        { title: "Contact Us", body: "Message us directly on WhatsApp at", contact: [CONTACT.whatsapp] },
         { title: "Provide Information about the Emergency", body: "Provide us with the following; type of emergency, number of individuals involved and location." },
         { title: "Await our Arrival", body: "Give extra useful information, then provide first aid if capable." },
       ],
     },
     band: {
-      title: "Save our Emergency Line",
-      highlight: "+2348098888763",
-      action: { label: "Save Number", type: "href", href: "tel:+2348098888763" },
+      title: "Save our Emergency WhatsApp",
+      highlight: "+234 707 153 4107",
+      action: { label: "Message us on WhatsApp", type: "href", href: CONTACT.whatsappHref },
     },
     policies: false,
     others: ["agt", "amb", "ug"],
@@ -113,7 +114,7 @@ export const SERVICES = {
       prefix: "How to Book an",
       highlight: "Ambulance Transport",
       items: [
-        { title: "Contact Us", body: "Contact us directly via call at", contact: ["+2348098888763", "hello@8medical.co"] },
+        { title: "Contact Us", body: "Message us directly on WhatsApp at", contact: [CONTACT.whatsapp, "hello@8medical.co"] },
         { title: "Provide Information about the Transport", body: "Provide us with useful information such as the type of transport, pickup and drop off points e.t.c." },
         { title: "Schedule Date and Time for Transport", body: "Inform us of your preferred date and time for the patient's transport." },
         { title: "Confirm Your Details and Make Payments", body: "Review your information before proceeding to payment." },
@@ -142,7 +143,7 @@ export const SERVICES = {
       prefix: "How to Order an",
       highlight: "Urgent Care",
       items: [
-        { title: "Contact Us", body: "Contact us directly at", contact: ["+2348098888763", "hello@8medical.co"] },
+        { title: "Contact Us", body: "Contact us directly at", contact: [CONTACT.whatsapp, "hello@8medical.co"] },
         { title: "Provide Patient's Details", body: "Give us the required personal and medical information of the patient(s)." },
         { title: "Schedule Appointment", body: "Choose a desired date and time for the care to be administered in your home or a medical facility." },
         { title: "Confirm Your Details and Make Payments", body: "Review your information before proceeding to payment." },
@@ -171,7 +172,7 @@ export const SERVICES = {
       prefix: "How to Book an",
       highlight: "Afterlife Transport",
       items: [
-        { title: "Contact Us", body: "Contact us directly via call at", contact: ["+2348098888763"] },
+        { title: "Contact Us", body: "Message us directly on WhatsApp at", contact: [CONTACT.whatsapp] },
         { title: "Provide Information about the Transport", body: "Provide us with useful information such as the type of transport, pickup and drop off points e.t.c." },
         { title: "Schedule Date and Time for Transport", body: "Inform us of your preferred date and time for the transport." },
         { title: "Confirm Your Details and Make Payments", body: "Review your information before proceeding to payment." },

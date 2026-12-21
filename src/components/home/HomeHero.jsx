@@ -1,14 +1,24 @@
 "use client";
 
+import { Fragment } from "react";
+
 // The default hero, as on www.8medical.co: headline, supporting line and the two actions,
 // centred over the siren backdrop.
+// The headline rises in word by word, then the supporting line follows. CSS only (see .hero-word
+// in index.css) so it starts with the first paint; the two actions are usable immediately.
+const HEADLINE = "Get urgent ambulance and medical care services".split(" ");
+
 export default function HomeHero({ onEmergency, onBookService }) {
   return (
     <section className="flex w-full flex-col items-center justify-center gap-5 overflow-hidden bg-[#30056B] bg-[url(/assets/Siren.gif)] bg-cover bg-center bg-no-repeat px-5 py-14 bg-blend-soft-light sm:gap-6 sm:px-6 sm:py-20 lg:h-[85vh]">
       <h1 className="w-full max-w-[794px] text-balance text-center font-brbold text-4xl leading-tight text-white sm:text-5xl sm:leading-snug lg:text-[56px]">
-        Get urgent ambulance and medical care services
+        {HEADLINE.map((word, i) => (
+          <Fragment key={word}>
+            <span className="hero-word" style={{ "--i": i }}>{word}</span>{" "}
+          </Fragment>
+        ))}
       </h1>
-      <p className="w-full max-w-[694px] text-pretty text-center font-brreg text-base text-white sm:text-lg lg:text-2xl">
+      <p style={{ "--i": HEADLINE.length }} className="hero-word w-full max-w-[694px] text-pretty text-center font-brreg text-base text-white sm:text-lg lg:text-2xl">
         We offer responsive and dependable ambulance and medical care services according to your needs.
       </p>
       <div className="flex w-full max-w-[396px] flex-col items-stretch gap-3 pt-1 sm:gap-4 lg:w-auto lg:max-w-none lg:flex-row lg:items-center">

@@ -228,8 +228,8 @@ export default function NavBar({ dark = false }) {
           </svg>
         </button>
       </div>
-      {festive && <div className="festive-lights" aria-hidden="true" data-testid="festive-lights" />}
     </header>
+      {festive && <div className="festive-lights" aria-hidden="true" data-testid="festive-lights" />}
 
       {/* mobile drawer: rendered as a sibling of the header, not inside it. The header's
           backdrop-filter would otherwise become the containing block for these fixed panels,

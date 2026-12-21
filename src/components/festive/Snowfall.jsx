@@ -21,8 +21,10 @@ const makeFlake = (width, height, y = Math.random() * height) => {
   };
 };
 
+// Covers the first screen of the page and scrolls away with it. It must not be position: fixed:
+// flakes that stay put while the text moves under them make the whole page look shaky.
 // Never intercepts clicks, sits under the nav and dialogs (z-50), and does not run at all for
-// visitors who prefer reduced motion. requestAnimationFrame already pauses in hidden tabs.
+// visitors who prefer reduced motion. Drawing stops once it is scrolled out of view.
 export default function Snowfall() {
   const festive = useFestive();
   const canvasRef = useRef(null);
@@ -42,8 +44,8 @@ export default function Snowfall() {
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -68,12 +70,20 @@ export default function Snowfall() {
       frame = requestAnimationFrame(draw);
     };
 
+    // Watches the canvas, not the window: a phone's address bar showing or hiding resizes the
+    // window on every scroll, but not this canvas (its height is in svh).
+    const resizeObserver = new ResizeObserver(resize);
+    const viewObserver = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting) frame = requestAnimationFrame(draw);
+    });
     resize();
-    window.addEventListener("resize", resize);
-    frame = requestAnimationFrame(draw);
+    resizeObserver.observe(canvas);
+    viewObserver.observe(canvas);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
+      resizeObserver.disconnect();
+      viewObserver.disconnect();
     };
   }, [festive]);
 
@@ -83,7 +93,7 @@ export default function Snowfall() {
       ref={canvasRef}
       aria-hidden="true"
       data-testid="snowfall"
-      className="pointer-events-none fixed inset-0 z-40 h-full w-full"
+      className="pointer-events-none absolute inset-x-0 top-0 z-40 h-[100svh] w-full [mask-image:linear-gradient(#000_70%,transparent)]"
     />
   );
 }

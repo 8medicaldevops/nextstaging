@@ -1,4 +1,6 @@
 "use client";
+import { CONTACT } from "@/lib/site";
+import WhatsAppIcon from "@/components/site/WhatsAppIcon";
 import { useEffect, useRef, useState } from "react";
 import ReactGA from "react-ga4";
 import { Link, useNavigate } from "@/lib/router-compat";
@@ -74,7 +76,8 @@ function StepsSection({ steps }) {
                   <span key={c} className="contents">
                     {j > 0 && <span className="font-brreg text-sm text-mute">or</span>}
                     {c.startsWith("+") ? (
-                      <a href={`tel:${c}`} className="whitespace-nowrap hover:underline">
+                      <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 self-center whitespace-nowrap hover:underline">
+                        <WhatsAppIcon size={18} />
                         {c.replace(/^(\+234)(\d{3})(\d{3})(\d{4})$/, "$1 $2 $3 $4")}
                       </a>
                     ) : (
@@ -113,8 +116,11 @@ function CtaBand({ band, onAction }) {
           {band.action.type === "href" ? (
             <a
               href={band.action.href}
-              className="inline-flex items-center rounded-full bg-ev-700 hover:bg-ev-800 px-6 py-3.5 font-brsemi text-lg text-white transition-transform duration-200 ease-out-strong active:scale-[0.97]"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-ev-700 hover:bg-ev-800 px-6 py-3.5 font-brsemi text-lg text-white transition-transform duration-200 ease-out-strong active:scale-[0.97]"
             >
+              <WhatsAppIcon className="text-white" />
               {band.action.label}
             </a>
           ) : (
