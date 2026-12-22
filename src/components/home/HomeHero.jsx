@@ -4,22 +4,61 @@ import { Fragment } from "react";
 
 // The default hero, as on www.8medical.co: headline, supporting line and the two actions,
 // centred over the siren backdrop.
-// The headline rises in word by word, then the supporting line follows. CSS only (see .hero-word
-// in index.css) so it starts with the first paint; the two actions are usable immediately.
-const HEADLINE = "Get urgent ambulance and medical care services".split(" ");
+// On load the headline is typed out letter by letter with a cursor, line by line, then the
+// supporting line is typed after it. CSS only (see .type-ch in index.css) so it starts with
+// the first paint, and every letter keeps its place from the start, so nothing shifts as it
+// types. Screen readers and search engines get the plain sentence. The two actions are usable
+// immediately. Visitors who prefer reduced motion see the text straight away.
+const HEADLINE = "Get urgent ambulance and medical care services";
+const SUPPORT = "We offer responsive and dependable ambulance and medical care services according to your needs.";
+
+const START = 300; // ms before the first letter
+const HEADLINE_STEP = 45; // ms per headline letter
+const PAUSE = 450; // ms the cursor blinks at the end of the headline
+const SUPPORT_STEP = 16; // ms per supporting-line letter
+
+// Splits text into words of letters, each letter with the time it appears. Words are kept
+// whole so a line never breaks inside one.
+function typed(text, start, step, hold) {
+  const words = text.split(" ");
+  let n = 0;
+  const total = text.length;
+  return words.map((word, w) => (
+    <Fragment key={w}>
+      {w > 0 && <Letter ch=" " at={start + step * n++} step={step} />}
+      <span className="inline-block whitespace-nowrap">
+        {[...word].map((ch, c) => {
+          const i = n++;
+          return <Letter key={c} ch={ch} at={start + step * i} step={step} hold={i === total - 1 ? hold : 0} />;
+        })}
+      </span>
+    </Fragment>
+  ));
+}
+
+function Letter({ ch, at, step, hold }) {
+  return (
+    <span
+      className={hold ? "type-ch type-end" : "type-ch"}
+      style={{ "--d": `${at}ms`, "--step": `${step}ms`, "--hold": `${hold}ms` }}
+    >
+      {ch}
+    </span>
+  );
+}
+
+const SUPPORT_START = START + HEADLINE.length * HEADLINE_STEP + PAUSE;
 
 export default function HomeHero({ onEmergency, onBookService }) {
   return (
     <section className="flex w-full flex-col items-center justify-center gap-5 overflow-hidden bg-[#30056B] bg-[url(/assets/Siren.gif)] bg-cover bg-center bg-no-repeat px-5 py-14 bg-blend-soft-light sm:gap-6 sm:px-6 sm:py-20 lg:h-[85vh]">
       <h1 className="w-full max-w-[794px] text-balance text-center font-brbold text-4xl leading-tight text-white sm:text-5xl sm:leading-snug lg:text-[56px]">
-        {HEADLINE.map((word, i) => (
-          <Fragment key={word}>
-            <span className="hero-word" style={{ "--i": i }}>{word}</span>{" "}
-          </Fragment>
-        ))}
+        <span className="sr-only">{HEADLINE}</span>
+        <span aria-hidden="true">{typed(HEADLINE, START, HEADLINE_STEP, PAUSE)}</span>
       </h1>
-      <p style={{ "--i": HEADLINE.length }} className="hero-word w-full max-w-[694px] text-pretty text-center font-brreg text-base text-white sm:text-lg lg:text-2xl">
-        We offer responsive and dependable ambulance and medical care services according to your needs.
+      <p className="w-full max-w-[694px] text-pretty text-center font-brreg text-base text-white sm:text-lg lg:text-2xl">
+        <span className="sr-only">{SUPPORT}</span>
+        <span aria-hidden="true">{typed(SUPPORT, SUPPORT_START, SUPPORT_STEP, 2400)}</span>
       </p>
       <div className="flex w-full max-w-[396px] flex-col items-stretch gap-3 pt-1 sm:gap-4 lg:w-auto lg:max-w-none lg:flex-row lg:items-center">
         <button

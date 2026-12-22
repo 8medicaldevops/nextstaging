@@ -99,22 +99,47 @@
     to { opacity: 0.4; }
 }
 
-/* Home hero text entrance. Visitors who prefer reduced motion get the text straight away. */
-.hero-word {
-    display: inline-block;
-}
-
+/* Home hero typing effect (HomeHero.jsx). Each letter appears at its own time (--d) and a
+   thin cursor sits after it for one step (--step). The last letter of a line keeps a blinking
+   cursor for --hold before it goes. Visitors who prefer reduced motion get the text at once. */
 @media (prefers-reduced-motion: no-preference) {
-    .hero-word {
-        animation: hero-word-in 700ms cubic-bezier(0.23, 1, 0.32, 1) both;
-        animation-delay: calc(var(--i, 0) * 90ms + 100ms);
+    .type-ch {
+        position: relative;
+        opacity: 0;
+        animation: type-ch-in 1ms linear var(--d) forwards;
+    }
+
+    .type-ch::after {
+        content: "";
+        position: absolute;
+        top: 0.12em;
+        bottom: 0.08em;
+        left: 100%;
+        width: 0.07em;
+        min-width: 2px;
+        margin-left: 0.04em;
+        border-radius: 1px;
+        background: currentColor;
+        opacity: 0;
+        pointer-events: none;
+        animation: type-caret var(--step) steps(1, end) var(--d);
+    }
+
+    .type-end::after {
+        animation: type-caret-hold var(--hold) steps(1, end) var(--d);
     }
 }
 
-@keyframes hero-word-in {
-    from {
-        opacity: 0;
-        transform: translateY(0.6em);
-        filter: blur(6px);
-    }
+@keyframes type-ch-in {
+    to { opacity: 1; }
 }
+
+@keyframes type-caret {
+    from, to { opacity: 1; }
+}
+
+@keyframes type-caret-hold {
+    0%, 30%, 60% { opacity: 1; }
+    15%, 45%, 75%, 100% { opacity: 0; }
+}
+
